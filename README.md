@@ -169,3 +169,72 @@ The project uses the following technologies and libraries:
 The tool is intended to provide a general-purpose spatial data quality assurance workflow that can be applied to vector datasets from different projects and geographical locations.
 
 The initial development focuses on data ingestion and configuration, with additional validation and quality assurance modules to be integrated progressively.
+
+
+## Team Collaboration Workflow
+
+### 1. Getting the Project
+
+Clone the repository:
+
+```bash
+git clone https://github.com/JamesBarnabas/geodevlab_pod.git
+cd geodevlab_pod
+```
+
+Install project dependencies:
+
+```bash
+uv sync
+```
+
+### 2. Working on Assigned Modules
+
+Each contributor should work on their assigned module using a separate Git branch.
+
+The main branch (`main`) is protected and should not be used for direct development.
+
+Suggested branch names:
+
+- Module 1: `module-1-ingestion`
+- Module 2: `module-2-crs-schema`
+- Module 3: `module-3-attributes`
+- Module 4: `module-4-geometry-aoi`
+- Module 5: `module-5-integration`
+
+### 3. Development Locations
+
+Contributors should place their code in the appropriate project directory:
+
+- Module 1: `src/ingestion/`
+- Module 2: `src/validation/`
+- Module 3: `src/validation/`
+- Module 4: `src/validation/`
+- Module 5: `src/reporting/`
+
+### 4. Testing
+
+Contributors should test their code before submitting changes.
+
+Run the project tests using:
+
+```bash
+uv run pytest -v
+```
+
+### 5. Submitting Contributions
+
+After completing their work:
+
+1. Commit changes to their development branch.
+2. Push the branch to GitHub.
+3. Open a Pull Request against `main`.
+4. Wait for review and approval before merging.
+
+### 6. Development Principles
+
+- Follow the project integration guide.
+- Keep modules reusable and independently testable.
+- Do not modify original input datasets during validation.
+- Handle errors appropriately and use project logging.
+- Maintain clear documentation for contributed code.
