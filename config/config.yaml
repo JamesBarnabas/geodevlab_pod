@@ -1,0 +1,23 @@
+# Project configuration
+
+project:
+  name: "Automated Spatial Data QA Tool"
+
+# Input data settings
+input:
+  directory: "data/input"
+  supported_formats:
+    - ".shp"
+    - ".gpkg"
+    - ".geojson"
+  recursive: false
+
+# Output data settings
+output:
+  directory: "data/output"
+
+# Logging settings
+logging:
+  directory: "logs"
+  level: "INFO"
+  filename: "ingestion.log"

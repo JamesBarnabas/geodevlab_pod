@@ -1,0 +1,30 @@
+[project]
+name = "geodevlab-pod"
+version = "0.1.0"
+description = "A modular python tool for automated spatial data quality assurance and validation"
+readme = "README.md"
+authors = [
+    { name = "James Barnabas Ogirima", email = "jamesbarnabas23@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "geopandas>=1.2.1",
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.2",
+    "pyogrio>=0.13.0",
+    "pyyaml>=6.0.5",
+    "rasterio>=1.5.2",
+    "shapely>=2.2.0",
+]
+
+[project.scripts]
+geodevlab-pod = "geodevlab_pod:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
