@@ -109,28 +109,7 @@ def discover_spatial_files(input_directory=None, recursive=None):
     )
 
     return spatial_files
-def test_non_recursive_discovery(tmp_path):
-    input_directory = tmp_path / "input"
-    input_directory.mkdir()
 
-    # Create a spatial file in the main directory
-    (input_directory / "roads.gpkg").touch()
-
-    # Create a subdirectory
-    transport_directory = input_directory / "transport"
-    transport_directory.mkdir()
-
-    # Create a spatial file inside the subdirectory
-    (transport_directory / "highways.gpkg").touch()
-
-    # Search without recursion
-    discovered_files = discover_spatial_files(
-        input_directory,
-        recursive=False
-    )
-
-    assert len(discovered_files) == 1
-    assert discovered_files[0].name == "roads.gpkg"
 
 def load_all_spatial_data(input_directory=None, recursive=None):
     """
