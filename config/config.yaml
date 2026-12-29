@@ -7,10 +7,10 @@ project:
 input:
   directory: "data/input"
   supported_formats:
-    - ".shp"
     - ".gpkg"
     - ".geojson"
-  recursive: false
+    - ".shp"
+  recursive: true
 
 # Output data settings
 output:
