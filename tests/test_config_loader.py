@@ -9,4 +9,4 @@ def test_load_config():
     assert isinstance(config, dict)
     assert config["project"]["name"] == "Automated Spatial Data QA Tool"
     assert config["input"]["directory"] == "data/input"
-    assert config["input"]["recursive"] is False
+    assert config["input"]["recursive"] is True

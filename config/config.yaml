@@ -1,3 +1,4 @@
+
 # Project configuration
 
 project:
@@ -7,10 +8,10 @@ project:
 input:
   directory: "data/input"
   supported_formats:
-    - ".shp"
     - ".gpkg"
     - ".geojson"
-  recursive: false
+    - ".shp"
+  recursive: true
 
 # Output data settings
 output:
@@ -21,3 +22,10 @@ logging:
   directory: "logs"
   level: "INFO"
   filename: "ingestion.log"
+
+# Optional validation settings
+validation:
+  expected_crs: null
+  required_fields: null
+  duplicate_fields: null
+  aoi_path: null

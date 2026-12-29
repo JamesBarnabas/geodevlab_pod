@@ -37,3 +37,7 @@ data/output/*
 
 !data/input/.gitkeep
 !data/output/.gitkeep
+
+# Generated QA reports
+outputs/
+data/output/
