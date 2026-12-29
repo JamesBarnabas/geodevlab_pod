@@ -1,3 +1,4 @@
+
 # Project configuration
 
 project:
@@ -21,3 +22,10 @@ logging:
   directory: "logs"
   level: "INFO"
   filename: "ingestion.log"
+
+# Optional validation settings
+validation:
+  expected_crs: null
+  required_fields: null
+  duplicate_fields: null
+  aoi_path: null

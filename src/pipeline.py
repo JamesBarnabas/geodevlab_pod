@@ -1,10 +1,15 @@
 
 """Integration pipeline for the Spatial Data QA Tool.
 
-Loads spatial datasets and runs all four validation modules.
+Loads spatial datasets and runs all validation modules.
 Original datasets are never modified.
 """
 
+from pathlib import Path
+
+import geopandas as gpd
+
+from src.config_loader import load_config
 from src.ingestion.loader import load_all_spatial_data
 from src.validation.crs_schema import validate_crs, validate_schema
 from src.validation.attributes import validate_attributes, detect_duplicates
@@ -21,8 +26,34 @@ def run_quality_checks(
 ):
     """Load datasets and execute all validation modules.
 
-    Optional validation settings are supplied by the user.
+    Validation settings can be supplied directly or read from config.yaml.
     """
+
+    config = load_config(Path("config/config.yaml"))
+    validation_config = config.get("validation", {})
+
+    # Use configuration values when arguments are not supplied.
+    if expected_crs is None:
+        expected_crs = validation_config.get("expected_crs")
+
+    if required_fields is None:
+        required_fields = validation_config.get("required_fields")
+
+    if duplicate_fields is None:
+        duplicate_fields = validation_config.get("duplicate_fields")
+
+    # Load an AOI only when one is configured and not supplied directly.
+    aoi_path = validation_config.get("aoi_path")
+
+    if aoi is None and aoi_path:
+        aoi_file = Path(aoi_path)
+
+        if not aoi_file.exists():
+            raise FileNotFoundError(
+                f"AOI file not found: {aoi_file}"
+            )
+
+        aoi = gpd.read_file(aoi_file)
 
     ingestion = load_all_spatial_data(
         input_directory=input_directory,
